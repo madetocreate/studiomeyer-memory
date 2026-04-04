@@ -1,141 +1,178 @@
 # StudioMeyer Memory
 
-AI Memory Server for Claude Code and AI Agents.
+> Persistent, intelligent memory for AI agents. 52 MCP tools. Knowledge Graph included in every plan.
 
-> **52 MCP tools** · Knowledge Graph · Semantic Search · Multi-Agent · Session Tracking · Self-Improvement
+[![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
+[![MCPize](https://img.shields.io/badge/MCPize-Marketplace-purple)](https://mcpize.com/mcp/studiomeyer-memory)
 
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.studiomeyer%2Fmemory-blue)](https://registry.modelcontextprotocol.io)
-[![MCPize](https://img.shields.io/badge/MCPize-studiomeyer--memory-purple)](https://mcpize.com/mcp/studiomeyer-memory)
+## What is this?
 
-## What is StudioMeyer Memory?
+StudioMeyer Memory gives AI agents persistent memory across sessions. Instead of starting fresh every conversation, your agents learn, remember, and improve over time.
 
-StudioMeyer Memory gives AI agents **persistent memory across sessions**. Instead of starting fresh every conversation, your agent remembers what it learned, what decisions were made, and what patterns emerged.
+**52 MCP tools** for learning, search, knowledge graph, session tracking, multi-agent support, contradiction detection, and self-improvement.
 
-### Features
+## Connect in 10 Seconds
 
-- **52 MCP Tools** — Learning, search, entities, sessions, skills, decisions, maintenance
-- **Knowledge Graph** — Entities, observations, typed relations (free tier!)
-- **Semantic Search** — pgvector embeddings with HNSW index
-- **Full-Text Search** — Trigram matching for fuzzy queries
-- **Session Tracking** — Automatic context loading from previous sessions
-- **Multi-Agent Support** — Agent namespaces with cross-agent search
-- **Skill Tracking** — Track what tools/patterns work for what tasks
-- **Self-Improvement** — Evolve, reflect, synthesize across sessions
-- **Import** — Bring your ChatGPT, Claude, Gemini, Copilot, Perplexity history
-- **Admission Control** — 5-factor gatekeeper prevents duplicate/low-quality memories
-- **Adaptive Decay** — Important memories fade 6x slower (FadeMem algorithm)
-
-### Why StudioMeyer Memory?
-
-| Feature | StudioMeyer Memory | Mem0 | Zep | Letta |
-|---------|-------------------|------|-----|-------|
-| MCP Tools | 52 | ~10 | ~15 | ~8 |
-| Knowledge Graph | ✅ Free tier | $249/mo | ✅ (Neo4j) | ❌ |
-| Semantic Search | ✅ | ✅ | ✅ | ✅ |
-| Multi-Agent | ✅ | ✅ | ❌ | ❌ |
-| Import History | ✅ 5 platforms | ❌ | ❌ | ❌ |
-| Self-Improvement | ✅ | ❌ | ❌ | ❌ |
-| MCP Native | ✅ | ❌ (SDK) | ❌ (SDK) | ❌ (SDK) |
-| EU Hosted | ✅ (Supabase EU) | ❌ (US) | ❌ | ❌ |
-| Pricing | $29/mo | $99-249/mo | $20/mo | $20-100/mo |
-
-## Quick Start
+### Claude Desktop / Cowork
+Settings → Connectors → Add URL:
+```
+https://memory.studiomeyer.io/mcp
+```
 
 ### Claude Code
+```bash
+claude mcp add --transport http memory https://memory.studiomeyer.io/mcp
+```
+
+### Cursor / VS Code / Windsurf / Zed
+```bash
+npx mcp-remote https://memory.studiomeyer.io/mcp
+```
+
+### MCPize
+```bash
+# Via MCPize marketplace
+npx mcp-remote https://studiomeyer-memory.mcpize.run
+```
+
+## REST API
+
+For custom agents, scripts, and integrations:
 
 ```bash
-claude mcp add --transport http studiomeyer-memory https://memory.studiomeyer.io/mcp
+# 1. Sign up
+curl -X POST https://memory.studiomeyer.io/api/signup \
+  -H "Content-Type: application/json" \
+  -d '{"email": "you@example.com"}'
+
+# 2. Store a memory
+curl -X POST https://memory.studiomeyer.io/api/learn \
+  -H "Authorization: Bearer nex_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"category": "insight", "content": "Users prefer dark mode"}'
+
+# 3. Search
+curl -X POST https://memory.studiomeyer.io/api/search \
+  -H "Authorization: Bearer nex_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "user preferences"}'
 ```
 
-### Claude Desktop / Cursor / VS Code
+### API Endpoints
 
-```json
-{
-  "mcpServers": {
-    "studiomeyer-memory": {
-      "url": "https://memory.studiomeyer.io/mcp"
-    }
-  }
-}
-```
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/signup` | Create account, get API key |
+| `GET` | `/api/account` | Account info, plan, limits |
+| `POST` | `/api/learn` | Store a learning |
+| `POST` | `/api/search` | Search all knowledge |
+| `POST` | `/api/decide` | Log a decision |
+| `POST` | `/api/entity` | Create/update entity |
+| `POST` | `/api/import` | Import from ChatGPT/Claude/Gemini/Copilot/Perplexity |
+| `POST` | `/api/backfill` | Generate embeddings |
+| `GET` | `/api/export` | Export all data (Markdown) |
+| `POST` | `/api/checkout` | Upgrade plan (Stripe) |
 
-### ChatGPT / OpenAI
+Full API documentation: [openapi.yaml](openapi.yaml)
 
-Settings → Connectors → Add Custom Connector:
-- **URL:** `https://memory.studiomeyer.io/mcp`
-- **Auth:** OAuth 2.1 (automatic)
+## SDKs
 
-### Via MCPize
+- **TypeScript:** `npm install @studiomeyer/memory-sdk` ([GitHub](https://github.com/madetocreate/nex-sdk-typescript))
+- **Python:** `pip install nex-memory` ([GitHub](https://github.com/madetocreate/nex-sdk-python))
+- **OpenAPI Spec:** [openapi.yaml](openapi.yaml) — generate clients for any language
 
-```bash
-npx mcpize install studiomeyer-memory
-```
+## Features
 
-## First Steps
+### Core Memory
+- **5-phase parallel search** — semantic vectors, trigram matching, full-text, graph traversal, pattern matching
+- **Duplicate detection** — 5-factor admission control prevents noise
+- **10 learning categories** — pattern, mistake, insight, research, architecture, and more
+- **Decision logging** — track choices with reasoning for traceability
 
-Once connected, your AI agent has access to 52 memory tools. Start with:
+### Knowledge Graph (All Plans)
+- **Entities** — people, tools, projects, concepts
+- **Observations** — facts attached to entities with temporal validity
+- **Relations** — typed, directional connections between entities
+- **Graph traversal** — 2-hop BFS search through connections
+- **Temporal queries** — "What was true on March 15th?"
 
-```
-Call nex_session_start() to begin a session.
-Call nex_guide("quickstart") to learn how everything works.
-```
+### Intelligence
+- **Contradiction Detection** — automatically flags conflicting facts
+- **FadeMem Adaptive Decay** — important memories fade 6x slower
+- **Confidence Scoring** — 0-1 scores with temporal decay
+- **Bi-temporal Model** — event time + ingestion time
+- **Auto-Consolidation** — merges duplicates, backfills embeddings
 
-### Essential Tools
+### Multi-Agent
+- **Agent namespaces** — scope memories to specific agents
+- **Cross-agent search** — search across all agents by default
+- **Shared Knowledge Graph** — one graph, multiple agents
 
-| Tool | What it does |
-|------|-------------|
-| `nex_session_start` | Start a session, load previous context |
-| `nex_learn` | Store a learning with duplicate prevention |
-| `nex_search` | Search memories (semantic + full-text) |
-| `nex_entity_create` | Create a knowledge graph entity |
-| `nex_entity_search` | Find entities by name or type |
-| `nex_decide` | Log a decision with reasoning |
-| `nex_skill` | Track what tools/patterns work |
-| `nex_guide` | Get help on any topic |
-| `nex_import` | Import AI history (ChatGPT, Claude, etc.) |
-| `nex_reflect` | Run self-reflection cycle |
+### Import
+- **5 platforms** — ChatGPT, Claude, Gemini, GitHub Copilot, Perplexity
+- **LLM extraction** — entities, learnings, decisions, relations
+- **Preview mode** — analyze before importing
+
+## Benchmark Results
+
+**LongMemEval v3: 90%** (GPT-4o official scoring)
+
+| System | Score |
+|--------|-------|
+| Mastra OM | 94.87% |
+| Hindsight | 91.4% |
+| **StudioMeyer Memory** | **90%** |
+| Zep/Graphiti | 71.2% |
+| Mem0 | 49% |
 
 ## Pricing
 
-| | Free | Pro | Team |
-|---|---|---|---|
-| **Price** | $0 | $29/mo | $49/mo |
-| **Calls/day** | 200 | 2,000 | Unlimited |
-| **Learnings** | 1,200 | 30,000 | Unlimited |
-| **Entities** | 120 | 1,200 | Unlimited |
-| **Knowledge Graph** | ✅ | ✅ | ✅ |
-| **All 52 Tools** | ✅ | ✅ | ✅ |
-| **Semantic Search** | ✅ | ✅ | ✅ |
-| **Reranking** | — | ✅ | ✅ |
-| **Multi-Agent** | — | ✅ | ✅ |
-| **API Keys** | 1 | 3 | 20 |
-| **Import** | 1x | Unlimited | Unlimited |
+| Plan | Price | Calls/Day | Learnings | Knowledge Graph |
+|------|-------|-----------|-----------|------------------|
+| **Free** | $0 | 200 | 1,200 | ✅ |
+| **Pro** | $29/mo | 2,000 | 30,000 | ✅ |
+| **Team** | $49/mo | Unlimited | Unlimited | ✅ |
 
-All plans include all 52 tools. Knowledge Graph included from Free tier.
+All 52 tools available in every plan. Knowledge Graph included from Free.
 
-## Authentication
+**Compare:** Mem0 charges $249/mo for Graph Memory. We include it for free.
 
-StudioMeyer Memory uses **OAuth 2.1** with PKCE (RFC 9728). When you connect via Claude Code or Claude Desktop, the OAuth flow starts automatically — no API key needed.
+## Security
 
-For programmatic access, register a client via Dynamic Client Registration (RFC 7591).
+- **OAuth 2.1** with PKCE — latest authentication standard
+- **Supabase Pro** (EU Ireland) — SOC 2 Type II, GDPR-ready
+- **Row Level Security** — tenant isolation at database level
+- **Secret Scanner** — prevents accidental storage of API keys/passwords
+- **Data Export** — `GET /api/export` anytime
+- **Encryption** — at rest (AES-256) and in transit (TLS 1.3)
 
-## Links
+## Examples
 
-- **Website:** [memory.studiomeyer.io](https://memory.studiomeyer.io)
-- **MCPize:** [mcpize.com/mcp/studiomeyer-memory](https://mcpize.com/mcp/studiomeyer-memory)
-- **MCP Registry:** `io.studiomeyer/memory`
-- **Status:** [memory.studiomeyer.io/health](https://memory.studiomeyer.io/health)
-- **Company:** [studiomeyer.io](https://studiomeyer.io)
+See the [examples/](examples/) folder:
+- Python basic usage
+- LangChain integration
+- CrewAI multi-agent
+- TypeScript basic
+- ChatGPT import
+- Official SDK usage
 
-## Support
+## Resources
 
-Once connected, call `nex_guide(topic)` for help. Available topics:
-`quickstart`, `beginner`, `session`, `search`, `entities`, `learn`, `import`, `analytics`, `maintenance`, `tips`, `limitations`, `comparison`
+- **Documentation:** Built-in — call `nex_guide("quickstart")` via MCP
+- **Postman Collection:** [Download](postman/StudioMeyer-Memory-API.postman_collection.json)
+- **OpenAPI Spec:** [openapi.yaml](openapi.yaml)
+- **MCP Registry:** [io.studiomeyer/memory](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
+
+## Built By
+
+[StudioMeyer](https://studiomeyer.io) — AI agency based in Spain. Building intelligent systems since 2024.
 
 ## License
 
-StudioMeyer Memory is a hosted SaaS product. This repository contains documentation only.
+Proprietary. The memory server is a hosted service — this repository contains documentation and examples only.
 
----
+## Links
 
-Built by [StudioMeyer](https://studiomeyer.io) — AI Agency from Spain.
+- 🌐 [memory.studiomeyer.io](https://memory.studiomeyer.io)
+- 🏪 [MCPize Marketplace](https://mcpize.com/mcp/studiomeyer-memory)
+- 🏢 [studiomeyer.io](https://studiomeyer.io)
