@@ -1,3 +1,13 @@
+> **Archived snapshot, not current product documentation.**
+> This repository preserves the historical release below. Its tool counts,
+> prices, hosting and setup instructions are obsolete.
+> Current StudioMeyer Memory has **56 tools**; see the maintained
+> [documentation repository](https://github.com/studiomeyer-io/studiomeyer-memory)
+> and [live MCP endpoint](https://memory.studiomeyer.io/mcp).
+> Product facts: Free / Pro EUR 9 / Team EUR 19 monthly; Free 5,000 calls/day;
+> storage at Hetzner Nuremberg. This is the large Nex Memory, separate from
+> local-memory-mcp. Updated 2026-09-25; repository remains archived.
+
 # StudioMeyer Memory
 
 > Persistent, intelligent memory for AI agents. 52 MCP tools. Knowledge Graph included in every plan.
