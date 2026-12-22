@@ -1,12 +1,8 @@
-> **Archived snapshot, not current product documentation.**
-> This repository preserves the historical release below. Its tool counts,
-> prices, hosting and setup instructions are obsolete.
-> Current StudioMeyer Memory has **56 tools**; see the maintained
-> [documentation repository](https://github.com/studiomeyer-io/studiomeyer-memory)
-> and [live MCP endpoint](https://memory.studiomeyer.io/mcp).
-> Product facts: Free / Pro EUR 9 / Team EUR 19 monthly; Free 5,000 calls/day;
-> storage at Hetzner Nuremberg. This is the large Nex Memory, separate from
-> local-memory-mcp. Updated 2026-09-25; repository remains archived.
+> **Archived release.** The text below describes the original release. Its prices, hosting, tool counts and setup instructions are historical.
+>
+> For the hosted service, see the [maintained documentation](https://github.com/studiomeyer-io/studiomeyer-memory) and [current monthly plans](https://studiomeyer.io/en/services/memory#pricing). New subscriptions cost €0 for Free, €19 for Pro and €59 for Team. Custom plans are available on request. Existing contracts keep their terms.
+>
+> The [local server](https://github.com/studiomeyer-io/local-memory-mcp) is a separate product.
 
 # StudioMeyer Memory
 
